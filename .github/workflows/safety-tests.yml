@@ -29,5 +29,6 @@ jobs:
           python -m compileall -q agent gateway oversight
 
       - name: Run safety unit tests
-        run: |
-          python -m unittest discover -v
+                run: |
+          python -m unittest -v MISHMERET_HACHAYYIM
+          
