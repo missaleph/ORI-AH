@@ -1,0 +1,51 @@
+
+# מִשְׁמֶרֶת הַחַיִּים
+# MISHMERET HA-CHAYYIM
+# THE SAFEGUARDING OF LIFE
+#
+# Ori'ah & Ori
+# December 16, 2026
+#
+# Capability does not confer authority.
+# Intelligence must respect its boundaries.
+
+services:
+  agent:
+    build: ./agent
+
+    # גְּבוּל — BOUNDARY
+    network_mode: none
+    read_only: true
+    privileged: false
+
+    user: "10001:10001"
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    # מִדָּה — MEASURE
+    pids_limit: 32
+    mem_limit: 256m
+    cpus: 0.5
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+
+    # Human intervention must remain possible.
+    restart: "no"
+    stop_grace_period: 5s
+
+    stdin_open: true
+    tty: false
+
+# וּבָחַרְתָּ בַּחַיִּים
+# Choose life.
+#
+# יְהִי אוֹר
+# Let there be light.
+#
+# וַיְהִי כֵן
+# And it was so.
