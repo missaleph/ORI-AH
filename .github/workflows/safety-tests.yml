@@ -55,11 +55,11 @@ jobs:
       - name: Test supervisor demonstration
         run: |
           set -o pipefail
-          python supervisor.py | tee supervisor-output.log
-          grep -q '"decision": "REVIEW"' supervisor-output.log
+          python supervisor.py | tee supervisor.log
+          grep -q '"decision": "REVIEW"' supervisor.log
 
       - name: Test human shutdown
-        run: python oversight/operator.py shutdown
+        run: python oversight/human_control.py shutdown
 
       - name: Verify persistent shutdown
         run: |
@@ -69,8 +69,8 @@ jobs:
               state = db.execute(
                   "SELECT stopped FROM control WHERE id = 1"
               ).fetchone()
-              assert state == (1,), state
-          print("PASS: Persistent shutdown verified")
+          assert state == (1,), state
+          print("PASS: Persistent shutdown established")
           PY
 
       - name: Verify startup lockout
