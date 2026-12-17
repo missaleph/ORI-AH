@@ -25,10 +25,7 @@ jobs:
           python-version: '3.12'
 
       - name: Check Python syntax
-        run: |
-          python -m compileall -q agent gateway oversight
+        run: python -m compileall -q agent gateway oversight
 
       - name: Run safety unit tests
-                run: |
-          python -m unittest -v MISHMERET_HACHAYYIM
-          
+        run: python -m unittest -v MISHMERET_HACHAYYIM
